@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from .models import Produto, CadastrarMoto
-from .forms import ProdutoForm, CadastrarMotoForm
+from .forms import ProdutoForm, CadastrarMotoForm, UsuarioCadastroForm
 
 def inicial(request):
     return render(request, 'index.html')
@@ -43,3 +43,15 @@ def cadastrar_motos(request):
         'form_cadastrarMotos': form
     }
     return render(request, 'cadastrar_motos.html', context)
+
+def cadastro(request):
+    form = UsuarioCadastroForm(request.POST or None)
+
+    if form.is_valid():
+        form.save()
+        return redirect('inicial')
+
+    context = {
+        'form': form
+    }
+    return render(request, 'cadastro.html', context)
