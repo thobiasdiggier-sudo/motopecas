@@ -1,3 +1,4 @@
+
 from django.forms import ModelForm
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
@@ -13,7 +14,15 @@ class ProdutoForm(ModelForm):
 class CadastrarMotoForm(ModelForm):
     class Meta:
         model = CadastrarMoto
-        fields = ['modelo', 'quilometragem', 'ano', 'problema']
+        fields = [
+            'cliente',
+            'modelo',
+            'quilometragem',
+            'ano',
+            'problema',
+            'preco',
+            'status'
+        ]
 
 
 class UsuarioCadastroForm(UserCreationForm):

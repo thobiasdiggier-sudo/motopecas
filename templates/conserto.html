@@ -1,26 +1,49 @@
+
 {% extends 'base.html' %}
 
 {% block content %}
 <main>
     <div>
-        <h1>Motos em Conserto:</h1>
-
         {% if user.is_staff %}
-        <a href="{% url 'cadastrar_motos' %}">
-            <button>Cadastrar Conserto</button>
-        </a>
+            <h1>Motos em Conserto:</h1>
+
+            <a href="{% url 'cadastrar_motos' %}">
+                <button>Cadastrar Conserto</button>
+            </a>
+        {% else %}
+            <h1>Meus Consertos:</h1>
         {% endif %}
 
         {% for consertos in todos_conserto %}
-        <p>Modelo da Moto: {{consertos.modelo}}</p>
-        <p>Quilometragem da Moto: {{consertos.quilometragem}}</p>
-        <p>Ano da Moto: {{consertos.ano}}</p>
-        <p>Problema da Moto: {{consertos.problema}}</p>
-        <hr>
-        {% empty %}
-        <p>Sem Consertos</p>
-        {% endfor %}
-    </div>
 
+            {% if user.is_staff %}
+                <p>Cliente: {{ consertos.cliente|default:"Não informado" }}</p>
+            {% endif %}
+
+            <p>Modelo da Moto: {{ consertos.modelo }}</p>
+            <p>Quilometragem da Moto: {{ consertos.quilometragem }} km</p>
+            <p>Ano da Moto: {{ consertos.ano }}</p>
+            <p>Problema da Moto: {{ consertos.problema }}</p>
+            <p>Preço do Conserto: R$ {{ consertos.preco }}</p>
+            <p>Status do Conserto: {{ consertos.get_status_display }}</p>
+
+            {% if user.is_staff %}
+                <a href="{% url 'editar_conserto' consertos.id %}">
+                    <button>Editar Conserto</button>
+                </a>
+
+                <a href="{% url 'excluir_conserto' consertos.id %}">
+                    <button>Excluir Conserto</button>
+                </a>
+            {% endif %}
+
+            <hr>
+
+        {% empty %}
+            <p>Nenhum conserto cadastrado.</p>
+        {% endfor %}
+
+        <a href="{% url 'inicial' %}">Voltar</a>
+    </div>
 </main>
 {% endblock %}
