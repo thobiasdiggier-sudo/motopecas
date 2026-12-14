@@ -9,10 +9,12 @@
         <h2>Ofertas Disponíveis</h2>
     </div>
 
+    {% if user.is_staff %}
     <div id="conserto-cliente">
         <a href="{% url 'conserto' %}">
             <button> <h1>Ver Consertos</h1></button>
         </a>
     </div>
+    {% endif %}
 </main>
 {% endblock %}

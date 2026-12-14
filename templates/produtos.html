@@ -3,11 +3,20 @@
 {% block content %}
 <main>
     <div>
-        <h1>Podutos a Venda:</h1>
+        <h1>Produtos à Venda:</h1>
+
+        {% if user.is_staff %}
+        <a href="{% url 'cadastrar_produtos' %}">
+            <button>Cadastrar Produto</button>
+        </a>
+        {% endif %}
+
         {% for produto in todos_produtos %}
         <p>Produto: {{produto.nome}}</p>
-        <p>Preço: {{produto.preco}}</p>
+        <p>Preço: R$ {{produto.preco}}</p>
         <p>Tipo: {{produto.tipo}}</p>
+        <p>Quantidade: {{produto.quantidade}}</p>
+        <hr>
         {% empty %}
         <p>Estoque Vazio</p>
         {% endfor %}

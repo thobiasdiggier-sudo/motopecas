@@ -9,6 +9,50 @@
 <p>Sobrenome: {{ user.last_name }}</p>
 <p>E-mail: {{ user.email }}</p>
 
+{% if user.is_staff %}
+
+    <p>Tipo de conta: Mecânico</p>
+
+    <h2>Painel do Mecânico</h2>
+
+    <p>
+        <a href="{% url 'cadastrar_produtos' %}">
+            Cadastrar Produtos
+        </a>
+    </p>
+
+    <p>
+        <a href="{% url 'cadastrar_motos' %}">
+            Cadastrar Consertos
+        </a>
+    </p>
+
+    <p>
+        <a href="{% url 'produtos' %}">
+            Ver Produtos
+        </a>
+    </p>
+
+    <p>
+        <a href="{% url 'conserto' %}">
+            Ver Consertos
+        </a>
+    </p>
+
+{% else %}
+
+    <p>Tipo de conta: Cliente</p>
+
+    <h2>Painel do Cliente</h2>
+
+    <p>
+        <a href="{% url 'produtos' %}">
+            Ver Produtos
+        </a>
+    </p>
+
+{% endif %}
+
 <form method="POST" action="{% url 'sair' %}">
     {% csrf_token %}
     <button type="submit">Sair</button>
