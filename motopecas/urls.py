@@ -26,4 +26,7 @@ urlpatterns = [
     path('cadastrar_motos/', cadastrar_motos, name='cadastrar_motos'),
     path('conserto/', conserto, name='conserto'),
     path('cadastro/', cadastro, name='cadastro'),
+    path('login/', entrar, name='entrar'),
+    path('logout/', sair, name='sair'),
+    path('perfil/', perfil, name='perfil'),
 ]

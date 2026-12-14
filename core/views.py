@@ -1,4 +1,7 @@
 from django.shortcuts import render, redirect
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 from .models import Produto, CadastrarMoto
 from .forms import ProdutoForm, CadastrarMotoForm, UsuarioCadastroForm
 
@@ -49,9 +52,41 @@ def cadastro(request):
 
     if form.is_valid():
         form.save()
-        return redirect('inicial')
+        return redirect('entrar')
 
     context = {
         'form': form
     }
     return render(request, 'cadastro.html', context)
+
+def entrar(request):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        usuario = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+
+        if usuario is not None:
+            login(request, usuario)
+            return redirect('perfil')
+
+        context = {
+            'erro': 'Usuário ou senha inválidos.'
+        }
+        return render(request, 'login.html', context)
+
+    return render(request, 'login.html')
+
+@require_POST
+@login_required
+def sair(request):
+    logout(request)
+    return redirect('inicial')
+
+@login_required(login_url='entrar')
+def perfil(request):
+    return render(request, 'perfil.html')

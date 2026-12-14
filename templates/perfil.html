@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Minha Conta</h1>
+
+<p>Usuário: {{ user.username }}</p>
+<p>Nome: {{ user.first_name }}</p>
+<p>Sobrenome: {{ user.last_name }}</p>
+<p>E-mail: {{ user.email }}</p>
+
+<form method="POST" action="{% url 'sair' %}">
+    {% csrf_token %}
+    <button type="submit">Sair</button>
+</form>
+
+<a href="{% url 'inicial' %}">Voltar</a>
+
+{% endblock %}
