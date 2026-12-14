@@ -15,7 +15,15 @@
 
         <div class="botao-topo">
             <button class="botao">Buscar</button>
-            <button class="botao">Conta do Cliente</button>
+            {% if user.is_authenticated %}
+    <a class="botao" href="{% url 'perfil' %}">
+        Minha Conta
+    </a>
+{% else %}
+    <a class="botao" href="{% url 'entrar' %}">
+        Conta do Cliente
+    </a>
+{% endif %}
             <button class="botao">Contato</button>
         </div>
     </header>

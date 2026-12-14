@@ -4,13 +4,21 @@
 <main>
     <div>
         <h1>Motos em Conserto:</h1>
+
+        {% if user.is_staff %}
+        <a href="{% url 'cadastrar_motos' %}">
+            <button>Cadastrar Conserto</button>
+        </a>
+        {% endif %}
+
         {% for consertos in todos_conserto %}
         <p>Modelo da Moto: {{consertos.modelo}}</p>
         <p>Quilometragem da Moto: {{consertos.quilometragem}}</p>
         <p>Ano da Moto: {{consertos.ano}}</p>
         <p>Problema da Moto: {{consertos.problema}}</p>
+        <hr>
         {% empty %}
-        <p>Sem Consertos </p>
+        <p>Sem Consertos</p>
         {% endfor %}
     </div>
 

@@ -1,6 +1,19 @@
 from django.shortcuts import render, redirect
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required, user_passes_test
+from django.views.decorators.http import require_POST
 from .models import Produto, CadastrarMoto
-from .forms import ProdutoForm, CadastrarMotoForm
+from .forms import ProdutoForm, CadastrarMotoForm, UsuarioCadastroForm
+from django.core.exceptions import PermissionDenied
+
+def verificar_mecanico(usuario):
+    if not usuario.is_authenticated:
+        return False
+
+    if not usuario.is_staff:
+        raise PermissionDenied
+
+    return True
 
 def inicial(request):
     return render(request, 'index.html')
@@ -12,12 +25,17 @@ def produtos(request):
     }
     return render(request, 'produtos.html', context)
 
+@user_passes_test(verificar_mecanico, login_url='entrar')
+
 def conserto(request):
     Conserto = CadastrarMoto.objects.all()
     context = {
         'todos_conserto': Conserto
     }
     return render(request, 'conserto.html', context)
+
+
+@user_passes_test(verificar_mecanico, login_url='entrar')
 
 def cadastrar_produtos(request):
     form = ProdutoForm(request.POST or None)
@@ -32,6 +50,8 @@ def cadastrar_produtos(request):
     return render(request, 'cadastrar_produtos.html', context)
 
 
+@user_passes_test(verificar_mecanico, login_url='entrar')
+
 def cadastrar_motos(request):
     form = CadastrarMotoForm(request.POST or None)
 
@@ -43,3 +63,47 @@ def cadastrar_motos(request):
         'form_cadastrarMotos': form
     }
     return render(request, 'cadastrar_motos.html', context)
+
+def cadastro(request):
+    form = UsuarioCadastroForm(request.POST or None)
+
+    if form.is_valid():
+        form.save()
+        return redirect('entrar')
+
+    context = {
+        'form': form
+    }
+    return render(request, 'cadastro.html', context)
+
+def entrar(request):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        usuario = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+
+        if usuario is not None:
+            login(request, usuario)
+            return redirect('perfil')
+
+        context = {
+            'erro': 'Usuário ou senha inválidos.'
+        }
+        return render(request, 'login.html', context)
+
+    return render(request, 'login.html')
+
+@require_POST
+@login_required
+def sair(request):
+    logout(request)
+    return redirect('inicial')
+
+@login_required(login_url='entrar')
+def perfil(request):
+    return render(request, 'perfil.html')
