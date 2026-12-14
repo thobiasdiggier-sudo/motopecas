@@ -53,6 +53,12 @@
 
 {% endif %}
 
+{% if not user.is_staff %}
+    <p>
+        <a href="{% url 'conserto' %}">Meus Consertos</a>
+    </p>
+{% endif %}
+
 <form method="POST" action="{% url 'sair' %}">
     {% csrf_token %}
     <button type="submit">Sair</button>

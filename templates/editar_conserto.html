@@ -1,0 +1,16 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<main>
+    <h1>Editar Conserto</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form_cadastrarMotos }}
+        <p><input type="submit" value="Salvar Alterações"></p>
+    </form>
+
+    <a href="{% url 'conserto' %}">Voltar</a>
+</main>
+{% endblock %}

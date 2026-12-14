@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.views.decorators.http import require_POST
@@ -25,10 +25,14 @@ def produtos(request):
     }
     return render(request, 'produtos.html', context)
 
-@user_passes_test(verificar_mecanico, login_url='entrar')
 
+@login_required(login_url='entrar')
 def conserto(request):
-    Conserto = CadastrarMoto.objects.all()
+    if request.user.is_staff:
+        Conserto = CadastrarMoto.objects.all()
+    else:
+        Conserto = CadastrarMoto.objects.filter(cliente=request.user)
+
     context = {
         'todos_conserto': Conserto
     }
@@ -63,6 +67,40 @@ def cadastrar_motos(request):
         'form_cadastrarMotos': form
     }
     return render(request, 'cadastrar_motos.html', context)
+
+
+@user_passes_test(verificar_mecanico, login_url='entrar')
+def editar_conserto(request, id):
+    conserto = get_object_or_404(CadastrarMoto, id=id)
+
+    form = CadastrarMotoForm(
+        request.POST or None,
+        instance=conserto
+    )
+
+    if form.is_valid():
+        form.save()
+        return redirect('conserto')
+
+    context = {
+        'form_cadastrarMotos': form
+    }
+    return render(request, 'editar_conserto.html', context)
+
+
+@user_passes_test(verificar_mecanico, login_url='entrar')
+def excluir_conserto(request, id):
+    conserto = get_object_or_404(CadastrarMoto, id=id)
+
+    if request.method == 'POST':
+        conserto.delete()
+        return redirect('conserto')
+
+    context = {
+        'conserto': conserto
+    }
+    return render(request, 'excluir_conserto.html', context)
+
 
 def cadastro(request):
     form = UsuarioCadastroForm(request.POST or None)

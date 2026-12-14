@@ -1,20 +1,26 @@
+
 {% extends 'base.html' %}
 
 {% block content %}
 <main>
     <div id="itens-cliente">
         <a href="{% url 'produtos' %}">
-            <button> <h1>Buscar Produtos</h1></button>
+            <button><h1>Buscar Produtos</h1></button>
         </a>
+
         <h2>Ofertas Disponíveis</h2>
     </div>
 
-    {% if user.is_staff %}
     <div id="conserto-cliente">
         <a href="{% url 'conserto' %}">
-            <button> <h1>Ver Consertos</h1></button>
+            <button>
+                {% if user.is_staff %}
+                    <h1>Ver Consertos</h1>
+                {% else %}
+                    <h1>Meus Consertos</h1>
+                {% endif %}
+            </button>
         </a>
     </div>
-    {% endif %}
 </main>
 {% endblock %}
