@@ -16,6 +16,15 @@
         <p>Preço: R$ {{produto.preco}}</p>
         <p>Tipo: {{produto.tipo}}</p>
         <p>Quantidade: {{produto.quantidade}}</p>
+        {% if user.is_staff %}
+        <a href="{% url 'editar_produto' produto.id %}">
+            Editar Produto
+        </a>
+
+        <a href="{% url 'excluir_produto' produto.id %}">
+            Excluir Produto
+        </a>
+        {% endif %}
         <hr>
         {% empty %}
         <p>Estoque Vazio</p>
