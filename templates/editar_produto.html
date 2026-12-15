@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main>
+    <h1>Editar Produto</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form_produto }}
+        <p><input type="submit" value="Salvar Alterações"></p>
+    </form>
+
+    <a href="{% url 'produtos' %}">Cancelar</a>
+</main>
+{% endblock %}

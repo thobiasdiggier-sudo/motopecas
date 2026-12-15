@@ -68,6 +68,36 @@ def cadastrar_motos(request):
     }
     return render(request, 'cadastrar_motos.html', context)
 
+@user_passes_test(verificar_mecanico, login_url='entrar')
+def editar_produto(request, id):
+    produto = get_object_or_404(Produto, id=id)
+
+    form = ProdutoForm(
+        request.POST or None,
+        instance=produto
+    )
+
+    if form.is_valid():
+        form.save()
+        return redirect('produtos')
+
+    context = {
+        'form_produto': form
+    }
+    return render(request, 'editar_produto.html', context)
+
+@user_passes_test(verificar_mecanico, login_url='entrar')
+def excluir_produto(request, id):
+    produto = get_object_or_404(Produto, id=id)
+
+    if request.method == 'POST':
+        produto.delete()
+        return redirect('produtos')
+
+    context = {
+        'produto': produto
+    }
+    return render(request, 'excluir_produto.html', context)
 
 @user_passes_test(verificar_mecanico, login_url='entrar')
 def editar_conserto(request, id):
