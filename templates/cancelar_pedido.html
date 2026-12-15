@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main>
+    <h1>Cancelar Pedido</h1>
+
+    <p>Tem certeza de que deseja cancelar este pedido?</p>
+
+    <p>Pedido: {{ pedido.id }}</p>
+    <p>Produto: {{ pedido.produto.nome }}</p>
+    <p>Quantidade: {{ pedido.quantidade }}</p>
+    <p>Valor total: R$ {{ pedido.valor_total }}</p>
+    <p>Status: {{ pedido.get_status_display }}</p>
+
+    <p>As unidades solicitadas serão devolvidas ao estoque.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="submit" value="Confirmar Cancelamento">
+    </form>
+
+    <a href="{% url 'pedidos' %}">Voltar aos Pedidos</a>
+</main>
+{% endblock %}

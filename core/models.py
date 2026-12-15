@@ -59,3 +59,52 @@ class CadastrarMoto(models.Model):
         choices=STATUS_CHOICES,
         default='aguardando'
     )
+
+class Pedido(models.Model):
+
+    STATUS_CHOICES = [
+        ('pendente', 'Pendente'),
+        ('confirmado', 'Confirmado'),
+        ('concluido', 'Concluído'),
+        ('cancelado', 'Cancelado'),
+    ]
+
+    cliente = models.ForeignKey(
+        User,
+        on_delete=models.PROTECT,
+        verbose_name='Cliente',
+        limit_choices_to={'is_staff': False, 'is_active': True}
+    )
+
+    produto = models.ForeignKey(
+        Produto,
+        on_delete=models.PROTECT,
+        verbose_name='Produto'
+    )
+
+    quantidade = models.IntegerField(
+        'Quantidade',
+        validators=[MinValueValidator(1)]
+    )
+
+    preco_unitario = models.DecimalField(
+        'Preço unitário',
+        max_digits=8,
+        decimal_places=2,
+        validators=[MinValueValidator(0)]
+    )
+
+    data_pedido = models.DateTimeField(
+        'Data do pedido',
+        auto_now_add=True
+    )
+
+    status = models.CharField(
+        'Status do pedido',
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default='pendente'
+    )
+
+    def valor_total(self):
+        return self.preco_unitario * self.quantidade
