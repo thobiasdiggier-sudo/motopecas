@@ -62,14 +62,51 @@ select:focus-visible, textarea:focus-visible {
 }
 .contato {
     padding-left: 18px;
-    border-left: 1px solid #68749b;
+    border-left: 1px solid #aeb9df;
     font-size: 14px;
 }
 .contato strong { font-size: 16px; }
 .contato p { margin: 3px 0; }
-.contato a { color: var(--branco); }
-.contato a:hover { color: #ffd4d4; }
+.contato a { color: #dce5ff; text-decoration: underline; }
+.contato a:hover { color: var(--branco); }
 
+/* 3. Botoes e links de acao */
+button, input[type="submit"], .botao {
+    display: inline-block;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--azul);
+    color: var(--branco);
+    font: bold 15px/1.5 Arial, Helvetica, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .2s;
+    max-width: 100%;
+    white-space: normal;
+}
+button:hover, input[type="submit"]:hover, .botao:hover {
+    background: var(--azul-escuro);
+    color: var(--branco);
+}
+/* Menu: botoes claros para destacar a navegacao no fundo azul escuro. */
+.botao-topo .botao {
+    background: var(--branco);
+    color: var(--azul-escuro);
+    border: 2px solid var(--branco);
+}
+.botao-topo .botao:hover {
+    background: #dce5ff;
+    color: var(--azul-escuro);
+}
+.botao-topo .botao:focus-visible,
+.contato a:focus-visible {
+    outline: 3px solid #ffcf70;
+    outline-offset: 3px;
+}
+button:disabled, input[type="submit"]:disabled {
+    opacity: .6;
+    cursor: not-allowed;
 }
 /* As rotas existentes permitem diferenciar as acoes sem novas classes. */
 main a[href*="editar_"], main a[href*="excluir_"],
@@ -205,3 +242,4 @@ body:has(#username):has(#password) > h1 + p {
     text-align: center;
 }
 #rodape h5 { margin: 0; font-size: 16px; }
+
