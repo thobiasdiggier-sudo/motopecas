@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main>
+    <h1>Realizar Pedido</h1>
+
+    <p>Produto: {{ produto.nome }}</p>
+    <p>Preço unitário: R$ {{ produto.preco }}</p>
+    <p>Quantidade disponível: {{ produto.quantidade }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form_pedido }}
+        <p>
+            <input type="submit" value="Confirmar Pedido">
+        </p>
+    </form>
+
+    <a href="{% url 'produtos' %}">Cancelar</a>
+</main>
+{% endblock %}

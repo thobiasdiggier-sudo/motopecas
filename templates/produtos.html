@@ -24,6 +24,21 @@
         <a href="{% url 'excluir_produto' produto.id %}">
             Excluir Produto
         </a>
+
+        {% elif user.is_authenticated %}
+
+        {% if produto.quantidade > 0 %}
+            <a href="{% url 'realizar_pedido' produto.id %}">
+                Realizar Pedido
+            </a>
+            {% else %}
+            <p>Produto sem estoque</p>
+            {% endif %}
+
+        {% else %}
+        <a href="{% url 'entrar' %}">
+            Entre na sua conta para realizar pedidos
+        </a>
         {% endif %}
         <hr>
         {% empty %}

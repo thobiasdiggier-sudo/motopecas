@@ -16,15 +16,42 @@
         <div class="botao-topo">
             <button class="botao">Buscar</button>
             {% if user.is_authenticated %}
-    <a class="botao" href="{% url 'perfil' %}">
-        Minha Conta
-    </a>
-{% else %}
-    <a class="botao" href="{% url 'entrar' %}">
-        Conta do Cliente
-    </a>
-{% endif %}
-            <button class="botao">Contato</button>
+            <a class="botao" href="{% url 'perfil' %}">
+                Minha Conta
+            </a>
+
+            {% if user.is_staff %}
+                <a class="botao" href="{% url 'pedidos' %}">
+                    Pedidos dos Clientes
+                </a>
+            {% else %}
+                <a class="botao" href="{% url 'pedidos' %}">
+                    Meus Pedidos
+                </a>
+            {% endif %}
+
+        {% else %}
+            <a class="botao" href="{% url 'entrar' %}">
+                Conta do Cliente
+            </a>
+        {% endif %}
+            <div class="contato">
+            <strong>Contato</strong>
+
+            <p>
+                Celular:
+                <a href="tel:+5584999999999">
+                    (84) 99999-9999
+                </a>
+            </p>
+
+            <p>
+                E-mail:
+                <a href="mailto:contato@exemplo.com">
+                    contato@exemplo.com
+                </a>
+            </p>
+        </div>
         </div>
     </header>
     {% block content %}

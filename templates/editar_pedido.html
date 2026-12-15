@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main>
+    <h1>Alterar Status do Pedido</h1>
+
+    <p>Pedido: {{ pedido.id }}</p>
+    <p>Cliente: {{ pedido.cliente.username }}</p>
+    <p>Produto: {{ pedido.produto.nome }}</p>
+    <p>Quantidade: {{ pedido.quantidade }}</p>
+    <p>Valor total: R$ {{ pedido.valor_total }}</p>
+    <p>Status atual: {{ pedido.get_status_display }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form_status }}
+        <p>
+            <input type="submit" value="Salvar Alteração">
+        </p>
+    </form>
+
+    <a href="{% url 'pedidos' %}">Voltar aos Pedidos</a>
+</main>
+{% endblock %}

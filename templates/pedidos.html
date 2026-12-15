@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main>
+    {% if user.is_staff %}
+    <h1>Pedidos dos Clientes</h1>
+    {% else %}
+    <h1>Meus Pedidos</h1>
+    {% endif %}
+
+    {% for pedido in todos_pedidos %}
+
+        <p>Pedido: {{ pedido.id }}</p>
+
+        {% if user.is_staff %}
+        <p>Cliente: {{ pedido.cliente.username }}</p>
+        {% endif %}
+
+        <p>Produto: {{ pedido.produto.nome }}</p>
+        <p>Quantidade: {{ pedido.quantidade }}</p>
+        <p>Preço unitário: R$ {{ pedido.preco_unitario }}</p>
+        <p>Valor total: R$ {{ pedido.valor_total }}</p>
+        <p>Data: {{ pedido.data_pedido|date:"d/m/Y H:i" }}</p>
+        <p>Status: {{ pedido.get_status_display }}</p>
+
+        {% if user.is_staff %}
+            {% if pedido.status == 'pendente' or pedido.status == 'confirmado' %}
+                <a href="{% url 'editar_pedido' pedido.id %}">
+                    Alterar Status
+                </a>
+
+                <a href="{% url 'cancelar_pedido' pedido.id %}">
+                   Cancelar Pedido
+                </a>
+            {% endif %}
+
+        {% else %}
+            {% if pedido.status == 'pendente' %}
+                <a href="{% url 'cancelar_pedido' pedido.id %}">
+                    Cancelar Pedido
+                </a>
+            {% endif %}
+        {% endif %}
+
+        <hr>
+
+    {% empty %}
+        <p>Nenhum pedido encontrado.</p>
+    {% endfor %}
+
+    <a href="{% url 'produtos' %}">Voltar aos Produtos</a>
+</main>
+{% endblock %}
